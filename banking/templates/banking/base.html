@@ -12,8 +12,14 @@
             --mdb-leaf: #00ed64;
             --mdb-deep: #001e2b;
             --mdb-mint: #f3fcf7;
+            --mdb-sage: #c1e7d9;
             --ink: #1f2933;
+            --muted: #667085;
             --surface-soft: #f7faf9;
+            --surface: #ffffff;
+            --border: #d8e5df;
+            --danger: #b42318;
+            --warning: #9a6700;
         }
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { 
@@ -67,6 +73,30 @@
             color: var(--mdb-forest);
             border-left: 4px solid var(--mdb-leaf);
         }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 30, 43, 0.07);
+        }
+        .card-header {
+            display: flex;
+            justify-content:space-between;
+            align-items: center;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--mdb-deep);
+        }
+        .btn {
+            display: inline-block;
+        }
     </style>
     <body>
         <nav>
@@ -79,7 +109,6 @@
             <a href="#">Tasks</a>
         </nav>
         <div class="container">
-            <div class="alert alert-success">SOME MESSAGE</div>
             {% for message in messages  %}
                 <div class="alert alert-{{message.tag}}">{{message}}</div>
             {% endfor %}
