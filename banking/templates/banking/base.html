@@ -96,7 +96,23 @@
         }
         .btn {
             display: inline-block;
+            padding: 0.5rem 1.1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background .15s, box-shadow .15s;
         }
+        .btn:hover {
+            box-shadow: 0 2px 6px rgba(0, 30, 43, .15);
+        }
+        .btn-primary { background: var(--mdb-forest); color: #fff; }
+        .btn-primary:hover { background: #00533b; }
+        .btn-success { background: var(--mdb-forest); color: #fff; }
+        .btn-danger  { background: var(--danger); color: #fff; }
+        .btn-sm { padding: .3rem .75rem; font-size: .8rem; }
     </style>
     <body>
         <nav>
@@ -104,7 +120,7 @@
                 <i class="fa-solid fa-building-columns inspect-selected" style="color: #00ed64;"></i>
                 Bankflow
             </span>
-            <a href="#">Documents</a>
+            <a href="{% url 'banking:document_list' %}">Documents</a>
             <a href="#">Upload</a>
             <a href="#">Tasks</a>
         </nav>

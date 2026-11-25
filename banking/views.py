@@ -39,10 +39,6 @@ def document_form_upload(request: HttpRequest):
         form = DocumentUploadForm()
     return render(request, "banking/document_upload.html", {"form": form})
 
-# document_detail receives the request and the pk
-#get or 404 in BankingDocument and pk
-#get all tasks from the document
-#return a render of banking/document_detail.html passing the document and the tasks separetely
 def document_detail(request, pk):
     document = get_object_or_404(BankingDocument, pk)
     tasks = document.tasks.all()

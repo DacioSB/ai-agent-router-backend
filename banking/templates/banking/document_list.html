@@ -2,14 +2,20 @@
 {% block title %}Documents — BankFlow{% endblock %}
 
 
-{% block content %}
-    
-{% endblock content %}
+{% block content %}    
 
 <div class="card">
     <div class="card-header">
         <span class="card-title">Banking Documents</span>
         <a href="{% url 'banking:document_upload' %}" class="btn btn-primary">+ Upload Document</a>
     </div>
+    <form method="get" style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; align-items: center;">
+        <select name="myname" id="dada"></select>
+        <select name="myname2" id="dadai"></select>
+        {% if current_type or current_status %}
+            <a href="{% url 'banking:document_list' %}" class="btn btn-sm" style="background:#edf3f0;color:var(--mdb-deep);">Clear</a>
+        {% endif %}
+    </form>
 </div>
-    
+
+{% endblock content %}
