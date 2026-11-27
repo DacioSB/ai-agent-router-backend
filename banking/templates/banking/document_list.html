@@ -12,9 +12,23 @@
     <form method="get" style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; align-items: center;">
         <select name="type" id="filter-type" onchange="this.form.submit()" style="width: auto;">
             <option value>All Types</option>
+            {% for value, label in document_types %}
+                <option value={{value}} 
+                {% if current_type == value  %}
+                    selected
+                {% endif %}
+                    >{{label}}</option>
+            {% endfor %}
         </select>
         <select name="status" id="filter-status" onchange="this.form.submit()" style="width: auto;">
             <option value>All Statuses</option>
+            {% for value, label in status_choices %}
+                <option value={{value}} 
+                {% if current_status == value  %}
+                    selected
+                {% endif %}
+                    >{{label}}</option>
+            {% endfor %}
         </select>
         {% if current_type or current_status %}
             <a href="{% url 'banking:document_list' %}" class="btn btn-sm" style="background:#edf3f0;color:var(--mdb-deep);">Clear</a>
